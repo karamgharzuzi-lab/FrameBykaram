@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://framebykaram.net/sitemap.xml

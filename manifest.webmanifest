@@ -1,22 +1,25 @@
 {
   "id": "/",
-  "name": "FrameByKaram Gallery",
+  "name": "FrameByKaram — Luxury Mirror Booth",
   "short_name": "FrameByKaram",
+  "description": "Customize and book FrameByKaram luxury mirror photo booths for weddings and events in Israel.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "form_factor": "wide",
-  "background_color": "#1a1a1a",
-  "theme_color": "#1a1a1a",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "assets/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "assets/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
