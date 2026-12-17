@@ -1,10 +1,10 @@
-const CACHE_NAME = 'fbk-pwa-v3';
+const CACHE_NAME = 'fbk-pwa-v4';
 
 const APP_SHELL = [
   './index.html',
-  './styles.css?v=3',
-  './data.js?v=3',
-  './app.js?v=3',
+  './styles.css?v=4',
+  './data.js?v=4',
+  './app.js?v=4',
   './manifest.webmanifest',
   './assets/logo.webp',
   './assets/icon-192.png'
@@ -33,10 +33,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  /* Network-first for HTML documents and core code so updates land immediately */
+  /* Network-first with no-cache revalidation for HTML/CSS/JS so updates land immediately */
   if (req.mode === 'navigate' || url.pathname.endsWith('.css') || url.pathname.endsWith('.js')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();

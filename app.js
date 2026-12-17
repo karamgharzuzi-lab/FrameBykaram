@@ -503,7 +503,10 @@
       panel.classList.toggle('open', shouldOpen);
       panel.inert = !shouldOpen;
       if (arrow) arrow.classList.toggle('rotate', shouldOpen);
-      if (btn) btn.setAttribute('aria-expanded', String(shouldOpen));
+      if (btn) {
+        btn.classList.toggle('is-open', shouldOpen);
+        btn.setAttribute('aria-expanded', String(shouldOpen));
+      }
     });
   }
 
@@ -525,7 +528,11 @@
 
     updateCategoryPreview(category);
     updateProgressAndStatus();
-    if (category === 'cardboard') updateMountGroupIndicators();
+    if (category === 'cardboard') {
+      updateMountGroupIndicators();
+      const chosen = findItem('cardboard', value);
+      if (chosen && chosen.group === 'mount-other') toggleMountCategory(null);
+    }
   }
 
   function applySelectionPreset(preset, fromGallery) {
@@ -1033,7 +1040,7 @@
     if (!item) return val;
     const enLabel = DATA.translations.en[item.i18n] || val;
     if (item.group === 'mount-1pic') return `1 Picture — ${enLabel}`;
-    if (item.group === 'mount-3in1') return `3 in 1 — ${enLabel}`;
+    if (item.group === 'mount-3in1') return `Vertical Paper — ${enLabel}`;
     return enLabel;
   }
 
@@ -1352,7 +1359,8 @@
     updateStickyBarVisibility();
     initDeferredAnalytics();
 
-    if ('serviceWorker' in navigator) {
+    const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    if ('serviceWorker' in navigator && !isLocalHost) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });

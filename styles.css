@@ -520,16 +520,21 @@ html[dir="rtl"] .hero-kicker-top::after {
 
 .combos-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
+  width: 100%;
 }
 
 .combo-card {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   text-align: start;
-  padding: 0.65rem;
+  padding: 0.65rem 0.75rem;
   border-radius: 18px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-color);
@@ -559,15 +564,15 @@ html[dir="rtl"] .hero-kicker-top::after {
   font-size: 1.08rem;
   font-weight: 600;
   color: var(--text-main);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .combo-desc {
   font-size: 0.74rem;
   color: var(--text-muted);
-  margin-top: 0.18rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-top: 0.2rem;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .combo-arrow {
   color: var(--gold);
@@ -890,7 +895,13 @@ body.light-theme .option-visual {
 .mount-groups {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
+}
+
+.mount-selector-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
 }
 
 .mount-toggle {
@@ -898,68 +909,88 @@ body.light-theme .option-visual {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.75rem;
+  gap: 0.55rem;
   text-align: start;
   background: var(--bg-subtle);
   border: 1px solid var(--border-color);
   border-radius: 18px;
-  padding: 0.9rem;
+  padding: 0.6rem;
   color: var(--text-main);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
+.mount-toggle:active {
+  transform: scale(0.98);
+}
+.mount-toggle.is-open,
 .mount-toggle.has-selection {
   border-color: var(--gold);
-  background: rgba(201, 168, 76, 0.08);
+  background: rgba(201, 168, 76, 0.1);
+}
+.mount-toggle.is-open {
+  box-shadow: 0 0 16px rgba(201, 168, 76, 0.18);
+}
+
+.mount-toggle-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-inline: 0.15rem;
+  flex: 1;
 }
 
 .mount-toggle-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.35rem;
+}
+.mount-toggle-head .kicker-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
 }
 
 .mount-toggle-desc {
-  font-size: 0.85rem;
-  color: var(--text-main);
-  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--text-muted);
 }
 
 .mount-selected-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.35rem;
-  padding: 0.2rem 0.55rem;
+  align-self: flex-start;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  padding: 0.18rem 0.5rem;
   border-radius: 999px;
-  background: rgba(201, 168, 76, 0.16);
+  background: rgba(201, 168, 76, 0.18);
   color: var(--gold);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
 }
 
 .mount-preview-box {
   width: 100%;
-  height: 128px;
-  padding: 0.45rem;
-  border-radius: 13px;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
   border: 1px solid var(--border-subtle);
   background: rgba(0, 0, 0, 0.14);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
 body.light-theme .mount-preview-box {
   background: rgba(42, 36, 33, 0.035);
 }
 .mount-preview-box img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
+}
+
+.mount-panels-host {
+  display: flex;
+  flex-direction: column;
 }
 
 .dropdown-arrow {
@@ -968,6 +999,7 @@ body.light-theme .mount-preview-box {
 }
 .dropdown-arrow.rotate {
   transform: rotate(180deg);
+  color: var(--gold);
 }
 
 .mount-panel {
@@ -986,7 +1018,7 @@ body.light-theme .mount-preview-box {
   overflow: hidden;
 }
 .mount-panel-pad {
-  padding-top: 0.65rem;
+  padding: 0.15rem 0 0.25rem;
 }
 
 .mount-other-grid .option-visual {
@@ -1881,9 +1913,9 @@ body.light-theme .popup-panel {
   .trust-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .editorial-card { padding: 1.5rem; border-radius: 26px; }
   .details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mount-toggle { flex-direction: row; align-items: center; justify-content: space-between; }
-  .mount-preview-box { width: 170px; height: 112px; flex-shrink: 0; }
-  .mount-toggle-head { flex: 1; }
+  .mount-toggle { padding: 0.75rem; }
+  .mount-toggle-head .kicker-label { font-size: 0.74rem; }
+  .mount-toggle-desc { font-size: 0.82rem; }
 }
 
 @media (min-width: 900px) {

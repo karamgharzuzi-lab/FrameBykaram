@@ -60,7 +60,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 
   <!-- LocalBusiness Structured Data (SEO) -->
   <script type="application/ld+json">
@@ -272,20 +272,37 @@
             <p class="section-copy" data-i18n="step4_desc">Choose the print layout and cardboard keepsake mount.</p>
 
             <div class="mount-groups">
-              <div>
+              <div class="mount-selector-row">
                 <button type="button" class="mount-toggle" aria-expanded="false" aria-controls="mount-1pic">
-                  <div class="mount-toggle-head">
-                    <div>
-                      <div class="kicker-label" data-i18n="mount_group_one">1 Picture</div>
-                      <div class="mount-toggle-desc" data-i18n="mount_group_one_desc">Elegant single-photo portrait print</div>
-                      <span id="pill-mount-1pic" class="mount-selected-pill hidden"></span>
-                    </div>
-                    <svg id="arrow-mount-1pic" class="icon icon-md dropdown-arrow" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
-                  </div>
                   <div class="mount-preview-box">
                     <img src="assets/thumbs/1pic-preview.webp" width="640" height="357" loading="lazy" decoding="async" alt="Single portrait photo mount preview">
                   </div>
+                  <div class="mount-toggle-body">
+                    <div class="mount-toggle-head">
+                      <span class="kicker-label" data-i18n="mount_group_one">1 Picture</span>
+                      <svg id="arrow-mount-1pic" class="icon icon-sm dropdown-arrow" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+                    </div>
+                    <div class="mount-toggle-desc" data-i18n="mount_group_one_desc">Elegant single-photo portrait print</div>
+                    <span id="pill-mount-1pic" class="mount-selected-pill hidden"></span>
+                  </div>
                 </button>
+
+                <button type="button" class="mount-toggle" aria-expanded="false" aria-controls="mount-3in1">
+                  <div class="mount-preview-box">
+                    <img src="assets/thumbs/3in1-preview.webp" width="640" height="429" loading="lazy" decoding="async" alt="Vertical paper photo mount preview">
+                  </div>
+                  <div class="mount-toggle-body">
+                    <div class="mount-toggle-head">
+                      <span class="kicker-label" data-i18n="mount_group_two">Vertical Paper</span>
+                      <svg id="arrow-mount-3in1" class="icon icon-sm dropdown-arrow" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+                    </div>
+                    <div class="mount-toggle-desc" data-i18n="mount_group_two_desc">Editorial vertical multi-photo strip</div>
+                    <span id="pill-mount-3in1" class="mount-selected-pill hidden"></span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="mount-panels-host">
                 <div id="mount-1pic" class="mount-panel">
                   <div class="mount-panel-inner">
                     <div class="mount-panel-pad">
@@ -293,26 +310,11 @@
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div>
-                <button type="button" class="mount-toggle" aria-expanded="false" aria-controls="mount-3in1">
-                  <div class="mount-toggle-head">
-                    <div>
-                      <div class="kicker-label" data-i18n="mount_group_two">3 in 1 Picture</div>
-                      <div class="mount-toggle-desc" data-i18n="mount_group_two_desc">Editorial multi-photo print strip</div>
-                      <span id="pill-mount-3in1" class="mount-selected-pill hidden"></span>
-                    </div>
-                    <svg id="arrow-mount-3in1" class="icon icon-md dropdown-arrow" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
-                  </div>
-                  <div class="mount-preview-box">
-                    <img src="assets/thumbs/3in1-preview.webp" width="640" height="429" loading="lazy" decoding="async" alt="3-in-1 photo mount strip preview">
-                  </div>
-                </button>
                 <div id="mount-3in1" class="mount-panel">
                   <div class="mount-panel-inner">
                     <div class="mount-panel-pad">
-                      <div id="grid-mount-3in1" class="choices-grid mount-options-3" role="radiogroup" aria-label="3 in 1 Picture mounts"></div>
+                      <div id="grid-mount-3in1" class="choices-grid mount-options-3" role="radiogroup" aria-label="Vertical Paper mounts"></div>
                     </div>
                   </div>
                 </div>
@@ -582,7 +584,7 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="data.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>
