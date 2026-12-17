@@ -1,7 +1,7 @@
 /* FrameByKaram — Single source of truth for options, assets, combos & trilingual i18n */
 window.FBK_DATA = {
   whatsappNumber: '972524040714',
-  instagramUrl: 'https://www.instagram.com/framebykaram?igsh=MXJrYXcxdmd6ZmJjZw==',
+  instagramUrl: 'https://www.instagram.com/karamg_photography/',
 
   categories: {
     frame: [
